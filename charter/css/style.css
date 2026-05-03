@@ -1,0 +1,153 @@
+/* Reset cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 30px;
+    color: #333;
+}
+
+/* Khối bọc ngoài - Tạo hiệu ứng viền xanh dày */
+.charter-wrapper {
+    background-color: #0b1ef3; /* Màu xanh đậm giống hình */
+    padding: 15px; /* Độ dày của viền xanh */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Xây dựng lưới Layout (Grid Areas) */
+.charter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr; /* Tỷ lệ 3 cột */
+    grid-template-rows: auto auto; /* 2 hàng */
+    gap: 15px; /* Khoảng cách tạo ra các đường viền bên trong */
+    
+    /* Mapping chính xác vị trí theo thiết kế */
+    grid-template-areas: 
+        "goals team timeline"
+        "scopes primary timeline";
+}
+
+/* Gán tên khu vực cho từng thẻ */
+.card-goals { grid-area: goals; }
+.card-team { grid-area: team; }
+.card-timeline { grid-area: timeline; }
+.card-scopes { grid-area: scopes; }
+.card-primary { grid-area: primary; }
+
+/* Định dạng chung cho các thẻ Card bên trong */
+.charter-card {
+    background-color: #f8f9fc; /* Nền trắng hơi ngả xanh xám nhạt */
+    padding: 25px;
+}
+
+.card-title {
+    color: #0b1ef3;
+    font-size: 1.4rem;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #d1d5db; /* Dòng kẻ xám nhạt dưới tiêu đề */
+}
+
+/* Định dạng danh sách (Goals, Team, Primary) */
+.charter-list {
+    list-style: none;
+}
+
+.charter-list li {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.charter-list i {
+    font-size: 1.2rem;
+    color: #4b5563;
+    margin-top: 3px;
+}
+
+.list-content strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.list-content p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+/* Định dạng Timeline */
+.timeline-list {
+    list-style: none;
+}
+
+.timeline-list li {
+    display: flex;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed #cbd5e1; /* Đường kẻ đứt phân cách timeline */
+}
+
+.timeline-list li:last-child {
+    border-bottom: none;
+}
+
+.time-circle {
+    background-color: #8b9ced;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Định dạng Scopes (IN / OUT) */
+.scopes-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.scope-col {
+    flex: 1;
+}
+
+.scope-col h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+.scope-col p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* Responsive cơ bản để mở trên Mobile không bị nát */
+@media screen and (max-width: 992px) {
+    .charter-grid {
+        grid-template-columns: 1fr; /* Trả về 1 cột */
+        grid-template-areas: 
+            "goals"
+            "scopes"
+            "team"
+            "primary"
+            "timeline";
+    }
+}

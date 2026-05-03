@@ -1,0 +1,89 @@
+/* Dành cho màn hình Tablet (ví dụ: từ 768px đến 991px) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    /* Ẩn avatar */
+    .header__avatar-wrapper {
+        display: none;
+    }
+
+    /* Xóa khoảng trống thừa ở giữa (margin-right/left đã set ở file laptop) */
+    .header__nav-list--left {
+        margin-right: 0;
+    }
+    .header__nav-list--right {
+        margin-left: 0;
+    }
+
+    /* Đưa các list sát lại nhau và căn giữa */
+    .header__nav {
+        justify-content: center;
+        gap: 0; 
+    }
+    .header__nav-list {
+        gap: 0;
+    }
+
+    /*  Thêm đường viền dọc ngăn cách và padding */
+    .header__nav-list li {
+        padding: 0 25px;
+        border-right: 1px solid #e0e0e0;
+    }
+
+    /* Bỏ đường viền ở phần tử cuối cùng để tránh dư thừa */
+    .header__nav-list--right li:last-child {
+        border-right: none;
+    }
+
+    /* 
+    Thông tin cá nhân
+    */
+
+    .info-block{
+      padding: 30px 20px;
+    }
+    .info-title{
+      font-size : 1.5rem ;
+      margin-bottom: 15px;
+    }
+
+    /* thông tin nghề nghiệp */
+    .resume-grid{
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px; /* Thu hẹp khoảng cách giữa các cột một chút so với bản Laptop */
+    }
+
+    /* chứng chỉ */
+    .certificate-section {
+        padding: 30px 20px;
+    }
+    .cert-img{
+      /* đặt kích thước ảnh */
+      width: 140px;
+      max-width: 100%;
+    }
+    .cert-item{
+      padding: 20px;
+    }
+
+    /* Dự án */
+    .projects-grid {
+        gap: 15px; 
+    }
+    .project-title {
+        padding: 15px 10px;
+        font-size: 1rem;
+    }
+
+    /* Cho phép các thẻ trong phần Meta rớt dòng (wrap) 
+       để tránh bị tràn chữ ra ngoài thẻ Card khi chiều ngang quá hẹp */
+    .project-meta {
+        padding: 15px 10px;
+        flex-wrap: wrap; 
+        gap: 10px;
+    }
+
+    /* Thu nhỏ chữ và giảm padding của bảng mô tả */
+    .project-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+}

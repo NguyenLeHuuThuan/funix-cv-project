@@ -1,0 +1,34 @@
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    
+    /* Ép lưới thành 1 cột */
+    .charter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Xử lý khối Goals, Team, Primary */
+    .charter-list li {
+        flex-direction: column; /* Đưa icon lên trên, chữ xuống dưới */
+        gap: 15px;
+    }
+
+    .charter-list i {
+        align-self: center; /* Kéo icon ra chính giữa theo chiều ngang */
+        font-size: 1.8rem;  /* Phóng to icon lên một chút giống trong hình */
+        margin-top: 0;
+        margin-bottom: 5px;
+    }
+
+    /* Khối Scopes (IN / OUT) xếp dọc */
+    .scopes-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* Khối Timeline */
+    .timeline-list li {
+        flex-direction: column; /* Đưa vòng tròn lên trên, chữ xuống dưới */
+        align-items: flex-start; /* Ép cả vòng tròn và chữ bám sát lề trái */
+        gap: 15px;
+    }
+}

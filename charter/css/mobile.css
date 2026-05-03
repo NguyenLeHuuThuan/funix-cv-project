@@ -1,0 +1,47 @@
+
+@media screen and (max-width: 767px) {
+    
+    /*  Thu hẹp khoảng trống thừa của trang và viền xanh bao quanh */
+    body {
+        padding: 10px;
+    }
+
+    .charter-wrapper {
+        padding: 10px; /* Lớp viền màu xanh dương hẹp lại để tiết kiệm diện tích */
+    }
+
+    /*  Ép lưới (Grid) thành 1 cột*/
+    .charter-grid {
+        grid-template-columns: 1fr; /* 1 cột duy nhất */
+    }
+
+    /* Giảm khoảng cách padding bên trong mỗi khối trắng */
+    .charter-card {
+        padding: 20px 15px; 
+    }
+
+    /* Quan trọng: Đổi phần IN / OUT của mục Scopes thành xếp dọc */
+    .scopes-container {
+        flex-direction: column; 
+        gap: 20px; /* Tạo khoảng trống giữa phần IN và phần OUT */
+    }
+
+    /* Tinh chỉnh lại kích cỡ chữ và biểu tượng cho cân đối với màn hình nhỏ */
+    .card-title {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+
+    .charter-list li,
+    .timeline-list li {
+        gap: 12px; /* Rút gọn một chút khoảng cách giữa icon và chữ */
+    }
+
+    /* Đảm bảo vòng tròn số của Timeline không bị méo khi xuống mobile */
+    .time-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+    }
+}

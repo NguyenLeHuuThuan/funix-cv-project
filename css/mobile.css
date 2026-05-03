@@ -1,0 +1,151 @@
+/* Dành cho màn hình Mobile (ví dụ: kích thước dưới 768px) */
+@media screen and (max-width: 767px) {
+    /*  Ẩn avatar */
+    .header__avatar-wrapper {
+        display: none;
+    }
+
+    /*  Cho phép chiều cao header tự động co giãn thay vì fix 60px như laptop */
+    .header__nav {
+        height: auto;
+        padding: 10px 0;
+        flex-direction: column; /* Hoặc display: block */
+    }
+
+    /*  Dàn các thẻ ul (list) thành dạng khối dọc */
+    .header__nav-list {
+        display: block;
+        width: 100%;
+        /* Xóa margin cũ của file laptop */
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    /*  Dàn các thẻ li xuống dòng và thêm padding/border-bottom */
+    .header__nav-list li {
+        display: block;
+        padding: 15px 30px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* Bỏ viền ở item cuối cùng */
+    .header__nav-list--right li:last-child {
+        border-bottom: none;
+    }
+
+    /* thông tin cá nhân */
+    .personal-info {
+        grid-template-columns: 1fr; /* Bắt buộc mỗi cột chiếm 100% chiều rộng */
+        margin-bottom: 30px;
+    }
+
+    /* Thu hẹp lề của từng khối thông tin */
+    .info-block {
+        padding: 25px 15px; 
+    }
+
+    /* Điều chỉnh lại font size cho phù hợp với màn hình điện thoại */
+    .info-title {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        text-align: center; /* Căn giữa tiêu đề trên mobile  */
+        display: block; /* Đảm bảo tiêu đề chiếm toàn bộ chiều rộng để căn giữa hiệu quả */
+    }
+
+    .info-desc, .basic-info-list li {
+        font-size: 0.9rem;
+    }
+
+    /* thông tin nghề nghiệp */
+    .resume-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Trên màn hình điện thoại, ta nên thu hẹp padding của mỗi thẻ card 
+       để chừa không gian hiển thị cho phần chữ bên trong */
+    .resume-card {
+        padding: 20px 15px;
+    }
+
+    /* Thu nhỏ tiêu đề và icon của mỗi khối card cho cân đối với điện thoại */
+    .card-title {
+        font-size: 1.4rem;
+    }
+    
+    .card-icon {
+        font-size: 2.8rem;
+    }
+
+    /* chứng chỉ */
+    .certificate-section {
+        padding: 20px 15px;
+    }
+    .cert-grid{
+      grid-template-columns: 1fr;
+    }
+    .cert-item {
+      /* ảnh nằm trên , text nằm dưới */
+      flex-direction: column;
+    }
+    .cert-img {
+        width: 100%;
+        margin-bottom: 15px; /* Tạo khoảng trống giữa ảnh và chữ */
+    }
+    .cert-item, 
+    .cert-item:nth-child(even) {
+        border-right: none; /* Xóa tất cả các đường viền dọc */
+        border-bottom: 1px solid #d6c08d; /* Gán đồng loạt đường viền ngang bên dưới */
+        padding: 30px 0; /* Reset lại padding cho tất cả các item đều nhau */
+    }
+    .cert-item:last-child {
+        border-bottom: none;
+    }
+    /* dự án */
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Đổi hướng Flexbox của phần Meta thành cột dọc */
+    .project-meta {
+        flex-direction: column;
+        align-items: flex-start; /* Ép tất cả dạt sang lề trái */
+        gap: 12px;
+    }
+
+    /* Trả lại kích thước chữ chuẩn cho bảng do lúc này chiều ngang đã rộng rãi */
+    .project-table td {
+        padding: 15px;
+        font-size: 0.95rem;
+    }
+    
+    /* Có thể làm cho phần nhãn của bảng (Mô tả, Nhiệm vụ, Công nghệ) 
+       chiếm khoảng 35% thay vì 30% để chữ không bị ép quá mức trên điện thoại */
+    .project-table td:first-child {
+        width: 35%;
+    }
+    /* tương tác */
+    .footer__social-links li {
+        display: block;
+        margin-bottom: 20px;
+    }
+ 
+
+    /* 2. Đảm bảo icon và chữ luôn căn giữa màn hình */
+    .social-link {
+        justify-content: left; 
+    }
+
+    /* 3. Đặt kích thước theo % màn hình (sử dụng vw - Viewport Width) */
+    .social-icon {
+        width: 12vw;       /* Rộng bằng 12% chiều rộng màn hình */
+        height: 12vw;      /* Cao bằng 12% chiều rộng màn hình */
+        line-height: 12vw; /* Căn giữa icon bên trong vòng tròn theo chiều dọc */
+        font-size: 5vw;    /* Kích cỡ icon bên trong bằng 5% màn hình */
+    }
+
+    .social-text {
+        font-size: 4.5vw;
+    }
+}
